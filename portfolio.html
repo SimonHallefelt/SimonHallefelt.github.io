@@ -29,6 +29,35 @@
             </h2>
             <div class="portfolio-projects-summary-container">
                 <div class="portfolio-project-summary-container">
+                    <img src="images/portfolio/DB-Viewer/db_viewer.png" alt="DB-Viewer-icon" class="portfolio-project-summary-img">
+                    <div class="portfolio-project-summary-text">
+                        <h3>DB Viewer</h3>
+                        <p>
+                            A complete desktop application for creating, browsing and editing
+                            <b>SQLite</b> databases, written in <b>Rust</b> with <b>egui</b> and <b>rusqlite</b>.
+                            I took it from idea to a released 1.0 product: roughly 31,000 lines of code,
+                            245 automated tests, and downloadable releases for both <b>Linux</b> and <b>Windows</b>,
+                            available in 21 languages.
+                        </p>
+                        <br>
+                        <p>
+                            Performance and data safety were the core goals. The data grid loads rows lazily,
+                            so tables with millions of rows scroll smoothly. Queries run on a background thread
+                            that can be stopped at any time. Every edit is collected in a savepoint and only written
+                            to disk when the user chooses, with undo for each change.
+                            Table changes that SQLite's ALTER TABLE cannot make are done by rebuilding the table,
+                            keeping its data, indices, triggers and constraints.
+                        </p>
+                        <br>
+                        <p>
+                            I also made deliberate engineering trade-offs. I replaced an early GPUI prototype
+                            with egui, which cut the dependency tree from over 700 crates. The code base forbids
+                            <b>unsafe</b> code, and reproducible release builds are made in <b>podman</b> containers.
+                            <a href="https://github.com/SimonHallefelt/DB_Viewer" target="_blank">View on GitHub</a>
+                        </p>
+                    </div>
+                </div>
+                <div class="portfolio-project-summary-container">
                     <img src="images/portfolio/ServiceRobotics/robot.jpg" alt="ServiceRobotics-robot" class="portfolio-project-summary-img">
                     <div class="portfolio-project-summary-text">
                         <h3>Service Robotics</h3>
