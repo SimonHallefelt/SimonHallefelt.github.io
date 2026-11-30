@@ -58,6 +58,35 @@
                     </div>
                 </div>
                 <div class="portfolio-project-summary-container">
+                    <img src="images/portfolio/Chess/image.png" alt="Chess-game" class="portfolio-project-summary-img">
+                    <div class="portfolio-project-summary-text">
+                        <h3>Chess</h3>
+                        <p>
+                            A complete chess game written from scratch in <b>Rust</b>, with a graphical interface
+                            built in <b>Slint</b>. It implements the full rules of chess myself, with no chess library:
+                            check and checkmate, castling, en passant, promotion to any piece,
+                            and draws by stalemate, threefold repetition and the fifty-move rule.
+                            Each side can be played by a human, a random player, or one of two chess engines.
+                        </p>
+                        <br>
+                        <p>
+                            The strongest engine, Bit-Bot, represents the board as <b>bitboards</b>: one 64-bit integer
+                            per piece type, so moves are generated with fast bitwise operations.
+                            It searches five moves ahead with <b>alpha-beta pruning</b> and caches positions
+                            it has already evaluated in a transposition table.
+                            The game logic runs on its own thread, separate from the GUI,
+                            so the interface stays responsive while the engine thinks.
+                        </p>
+                        <br>
+                        <p>
+                            I also experimented with machine learning. I had the engines play many games in parallel
+                            to generate training data, then trained a neural network in <b>Python</b> with <b>PyTorch</b>
+                            to evaluate board positions.
+                            <a href="https://github.com/SimonHallefelt/Schack" target="_blank">View on GitHub</a>
+                        </p>
+                    </div>
+                </div>
+                <div class="portfolio-project-summary-container">
                     <img src="images/portfolio/ServiceRobotics/robot.jpg" alt="ServiceRobotics-robot" class="portfolio-project-summary-img">
                     <div class="portfolio-project-summary-text">
                         <h3>Service Robotics</h3>
