@@ -31,19 +31,12 @@
                 <h2 class="intro-hello">
                     Hello I'm Simon Hallefält
                 </h2>
-                <!-- <p>
-                    I am fifth-year master's student in Computer Science and Engineering at Lund University, on track graduate this summer. 
-                    Earning me the title of Master of Science (M.Sc.) in Computer Science and Engineering.
-                </p> -->
                 <p>
-                    I was born 2001 and am currently pursuing a degree in Computer Science and Engineering at Lund University. 
-                    I will get the title of Master of Science (M.Sc.) in Computer Science and Engineering, when I graduate.
+                    I was born 2001 and currently I work as a software engineer at Symetri. 
+                    2025 I got the title of Master of Science (M.Sc.) in Computer Science and Engineering at Lund University.
                 </p>
                 <p>
                     This website was entirely designed and developed by me. 
-                </p>
-                <p>
-                    Have a good time.
                 </p>
             </div>
             <img src="images/me/me2.png" alt="me" class="me-img">
@@ -89,15 +82,101 @@
             <H1 class="home-portfolio-title">
                 Portfolio
             </H1>
+            <p class="home-portfolio-subtitle">
+                A selection of things I have built. Click a project to read more.
+            </p>
+            <div class="portfolio-teasers">
+                <a href="portfolio.html#db-viewer" class="portfolio-teaser">
+                    <div class="portfolio-teaser-img-container">
+                        <img src="images/portfolio/DB-Viewer/db_viewer.png" alt="DB Viewer" class="portfolio-teaser-img">
+                    </div>
+                    <div class="portfolio-teaser-body">
+                        <h3>DB Viewer</h3>
+                        <p>A desktop app for creating, browsing and editing SQLite databases. Released 1.0 with 245 tests, 21 languages, and smooth scrolling through millions of rows.</p>
+                        <ul class="portfolio-teaser-tags"><li>Rust</li><li>egui</li><li>SQLite</li></ul>
+                        <span class="portfolio-teaser-more">Read more &rarr;</span>
+                    </div>
+                </a>
+                <a href="portfolio.html#chess" class="portfolio-teaser">
+                    <div class="portfolio-teaser-img-container">
+                        <img src="images/portfolio/Chess/image.png" alt="Chess game" class="portfolio-teaser-img">
+                    </div>
+                    <div class="portfolio-teaser-body">
+                        <h3>Chess</h3>
+                        <p>Full chess rules written from scratch, with a bitboard engine using alpha-beta pruning and a PyTorch-trained neural network for evaluating positions.</p>
+                        <ul class="portfolio-teaser-tags"><li>Rust</li><li>Slint</li><li>PyTorch</li></ul>
+                        <span class="portfolio-teaser-more">Read more &rarr;</span>
+                    </div>
+                </a>
+                <a href="portfolio.html#service-robotics" class="portfolio-teaser">
+                    <div class="portfolio-teaser-img-container">
+                        <img src="images/portfolio/ServiceRobotics/robot.jpg" alt="Service robot" class="portfolio-teaser-img">
+                    </div>
+                    <div class="portfolio-teaser-body">
+                        <h3>Service Robotics</h3>
+                        <p>An autonomous robot that navigates a labyrinth, finds cylinders and carries them out against the clock. Designed, built and programmed by our team.</p>
+                        <ul class="portfolio-teaser-tags"><li>C++</li><li>Arduino</li><li>SolidWorks</li></ul>
+                        <span class="portfolio-teaser-more">Read more &rarr;</span>
+                    </div>
+                </a>
+                <a href="portfolio.html#sql-database" class="portfolio-teaser">
+                    <div class="portfolio-teaser-img-container">
+                        <img src="images/portfolio/SQL-cookies-factory/cookies.png" alt="Cookies" class="portfolio-teaser-img">
+                    </div>
+                    <div class="portfolio-teaser-body">
+                        <h3>SQL Database</h3>
+                        <p>A database for a fictional cookie factory covering recipes, ingredients, customers and deliveries, with queries that automate inventory checks.</p>
+                        <ul class="portfolio-teaser-tags"><li>SQL</li></ul>
+                        <span class="portfolio-teaser-more">Read more &rarr;</span>
+                    </div>
+                </a>
+                <a href="portfolio.html#othello" class="portfolio-teaser">
+                    <div class="portfolio-teaser-img-container">
+                        <img src="images/portfolio/Othello/othello.png" alt="Othello game" class="portfolio-teaser-img">
+                    </div>
+                    <div class="portfolio-teaser-body">
+                        <h3>Othello</h3>
+                        <p>Othello with a Raylib GUI and an alpha-beta pruning opponent. The GUI and game logic run on separate threads.</p>
+                        <ul class="portfolio-teaser-tags"><li>C++</li><li>Raylib</li><li>CMake</li></ul>
+                        <span class="portfolio-teaser-more">Read more &rarr;</span>
+                    </div>
+                </a>
+                <a href="portfolio.html#connect-4" class="portfolio-teaser">
+                    <div class="portfolio-teaser-img-container">
+                        <img src="images/portfolio/Connect-4/connect-4.png" alt="Connect-4 game" class="portfolio-teaser-img">
+                    </div>
+                    <div class="portfolio-teaser-body">
+                        <h3>Connect-4</h3>
+                        <p>Connect-4 with five player types, from human to a hard bitboard bot using alpha-beta pruning, and a responsive multithreaded GUI.</p>
+                        <ul class="portfolio-teaser-tags"><li>Rust</li><li>Slint</li></ul>
+                        <span class="portfolio-teaser-more">Read more &rarr;</span>
+                    </div>
+                </a>
+            </div>
         </div>
     </section>
 
     <section class="home-previous-work">
         <div class="home-container-previous-work">
             <H1 class="home-previous-work-title">
-                Previous Work Experience
+                Work Experience
             </H1>
             <div class="work-experiences-container">
+                <div class="work-experience-container">
+                    <h3>
+                        Symetri, Lund - Software Developer
+                    </h3>
+                    <p>
+                        September 2025 - Present
+                    </p>
+                    <p>
+                        Consultant for several clients, focusing on two main areas: data analysis with database design, and CAD development.
+                        In the first, I work on a global project with teams across Europe and Asia,
+                        analyzing the client's data to carry out software migrations and building a standardized workflow and database for the global organization.
+                        In the second, I develop new CAD tools in <b>C#</b> that automatically generate and manage metadata across multiple systems.
+                        I mainly work in <b>C#</b> and <b>SQLite</b>, with some work in <b>Java</b> and <b>C++</b>.
+                    </p>
+                </div>
                 <div class="work-experience-container">
                     <h3>
                         ABB, Malmö - Software Developer
@@ -187,5 +266,6 @@
 
         observer.observe(document.querySelector('.programming-knowledge-title'))
         observer.observe(document.querySelector('.knowledge-container'))
+        document.querySelectorAll('.portfolio-teaser').forEach(el => observer.observe(el))
     </script>
 </body>
