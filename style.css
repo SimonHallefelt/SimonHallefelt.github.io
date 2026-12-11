@@ -184,6 +184,19 @@ b {
     padding: 10px;
 }
 
+.work-experience-highlights {
+    margin: 10px 0 10px 20px;
+    line-height: 1.5;
+}
+
+.work-experience-highlights li {
+    margin-bottom: 6px;
+}
+
+.work-experience-tags {
+    margin-top: 10px;
+}
+
 /* home -> bottom of the page */
 .home-end-section {
     width: 100%;

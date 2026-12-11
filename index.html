@@ -164,18 +164,48 @@
             <div class="work-experiences-container">
                 <div class="work-experience-container">
                     <h3>
-                        Symetri, Lund - Software Developer
+                        Symetri, Lund - Software Developer (Consultant)
                     </h3>
                     <p>
                         September 2025 - Present
                     </p>
                     <p>
-                        Consultant for several clients, focusing on two main areas: data analysis with database design, and CAD development.
-                        In the first, I work on a global project with teams across Europe and Asia,
-                        analyzing the client's data to carry out software migrations and building a standardized workflow and database for the global organization.
-                        In the second, I develop new CAD tools in <b>C#</b> that automatically generate and manage metadata across multiple systems.
-                        I mainly work in <b>C#</b> and <b>SQLite</b>, with some work in <b>Java</b> and <b>C++</b>.
+                        Consultant to engineering and manufacturing companies. I build software that extends and connects their CAD, PLM and ERP systems,
+                        so design work that used to be manual and error-prone happens automatically.
                     </p>
+                    <ul class="work-experience-highlights">
+                        <li>
+                            <b>CAD automation:</b> Add-ins for Autodesk Inventor (C#) and PTC Creo (Java) that generate models from templates,
+                            fill in properties automatically, check models against geometric constraints, and create pipes and other features
+                            from a click on a surface. Several have interfaces driven by SQLite, so they can be reconfigured and adjusted
+                            without changing the code.
+                        </li>
+                        <li>
+                            <b>System integration:</b> Connected Inventor with PTC Windchill through its API and Workgroup Manager (C++),
+                            moving data between them automatically and restricting what users can do based on rules such as lifecycle state.
+                            Built a nightly job that processes SAP and Windchill extracts and updates a SQLite database in Autodesk Vault,
+                            which CAD tools then use to fill in data on new models automatically as they are created.
+                        </li>
+                        <li>
+                            <b>Data migration and analysis:</b> Tools that extract some or all of the data from every CAD model in a Vault into SQLite for analysis.
+                            The results feed my own tools that update every selected CAD model in bulk, or prepare the data for a migration to other software.
+                        </li>
+                        <li>
+                            <b>Product configuration:</b> Tools that read configurations from Tacton and Windchill, fetch the components,
+                            and build a complete assembly ready to be used in a larger design.
+                        </li>
+                        <li>
+                            <b>Faster everyday work:</b> Search and caching that make Windchill components quick to find from inside Inventor,
+                            then add them to the workspace and place them in the assembly with a single click.
+                        </li>
+                        <li>
+                            <b>Teamwork:</b> Long-running projects with developers in Sweden, England, Germany and India,
+                            coordinated through Git, GitHub and Azure, with code reviews.
+                        </li>
+                    </ul>
+                    <ul class="portfolio-teaser-tags work-experience-tags">
+                        <li>C#</li><li>Java</li><li>C++</li><li>SQLite</li><li>Inventor</li><li>Creo</li><li>Windchill</li><li>Vault</li><li>SAP</li><li>Tacton</li>
+                    </ul>
                 </div>
                 <div class="work-experience-container">
                     <h3>
