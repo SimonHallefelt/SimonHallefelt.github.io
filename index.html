@@ -1,301 +1,400 @@
 <!DOCTYPE html>
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Simon Hallefält</title>
-
+    <title>Simon Hallefält · Software Engineer</title>
+    <meta name="description" content="Simon Hallefält is a software engineer in Lund, Sweden, building CAD automation and integrations between CAD, PLM and ERP systems. M.Sc. in Computer Science and Engineering from Lund University.">
+    <meta property="og:title" content="Simon Hallefält · Software Engineer">
+    <meta property="og:description" content="Software engineer building CAD automation and integrations between CAD, PLM and ERP systems.">
+    <meta property="og:image" content="images/me/portrait.jpg">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
+    <script>
+        (function () {
+            var d = document.documentElement, t;
+            try { t = localStorage.getItem('theme'); } catch (e) {}
+            var q = location.search.match(/[?&]theme=(dark|light)/);
+            if (q) t = q[1];
+            if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            d.dataset.theme = t;
+            if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !/[?&]static\b/.test(location.search)) d.classList.add('js-reveal');
+        })();
+    </script>
+    <script src="js/main.js" defer></script>
 </head>
 
 <body>
-    <div id="navbar-container"></div>
-    <script>
-        fetch('html/navbar.html')
-            .then(response => response.text())
-            .then(data => {
-                document.getElementById('navbar-container').innerHTML = data;
-            })
-            .catch(error => console.error('Error loading navbar:', error));
-    </script>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-
-
-    <section id="intro" class="home-hello">
-        <div class="home-container-intro">
-            <div class="intro-text">
-                <p>
-                    Software Engineer
-                </p>
-                <h2 class="intro-hello">
-                    Hello I'm Simon Hallefält
-                </h2>
-                <p>
-                    I was born 2001 and currently I work as a software engineer at Symetri. 
-                    2025 I got the title of Master of Science (M.Sc.) in Computer Science and Engineering at Lund University.
-                </p>
-                <p>
-                    This website was entirely designed and developed by me. 
-                </p>
-            </div>
-            <img src="images/me/me2.png" alt="me" class="me-img">
-        </div>
-    </section>
-
-    <section  id="programming-knowledge" class="programming-knowledge">
-        <div class="home-container-programming-knowledge">
-            <h1 class="programming-knowledge-title">
-                Knowledge
-            </h1>
-            <div class="knowledge-container">
-                <div class="knowledge-text-container">
-                    <H3>
-                        Programming Languages
-                    </H3>
-                    <p>
-                        Java, Javascript, Python, Rust, C++ and C#
-                    </p>
-                </div>
-                <div class="knowledge-text-container">
-                    <H3>
-                        Frameworks
-                    </H3>
-                    <p>
-                        PyTorch, Scikit-learn, TensorFlow, Godot, and Slint
-                    </p>
-                </div>
-                <div class="knowledge-text-container">
-                    <H3>
-                        Tools
-                    </H3>
-                    <p>
-                        Azure, SQL, Git, Jenkins, GitHub, Gradle, .NET and Cargo
-                    </p>
-                </div>
+    <header class="site-header" data-header>
+        <div class="container nav">
+            <a class="brand" href="index.html" aria-label="Simon Hallefält, home">
+                <span class="brand-mark" aria-hidden="true">SH</span>
+                <span class="brand-name">Simon Hallefält</span>
+            </a>
+            <nav class="nav-links" id="nav-links" aria-label="Main">
+                <a href="index.html" aria-current="page">Home</a>
+                <a href="portfolio.html">Projects</a>
+                <a href="algorithms.html">Algorithms</a>
+                <a href="games.html">Games</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle dark mode">
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                </button>
+                <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+                    <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                    <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                </button>
             </div>
         </div>
-    </section>
+    </header>
 
-    <section class="home-portfolio">
-        <div class="home-container-portfolio">
-            <H1 class="home-portfolio-title">
-                Portfolio
-            </H1>
-            <p class="home-portfolio-subtitle">
-                A selection of things I have built. Click a project to read more.
-            </p>
-            <div class="portfolio-teasers">
-                <a href="portfolio.html#db-viewer" class="portfolio-teaser">
-                    <div class="portfolio-teaser-img-container">
-                        <img src="images/portfolio/DB-Viewer/db_viewer.png" alt="DB Viewer" class="portfolio-teaser-img">
+    <main id="main">
+        <!-- Hero -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-grid">
+                    <div>
+                        <span class="eyebrow" data-reveal>Software Engineer · Lund, Sweden</span>
+                        <h1 class="hero-title" data-reveal style="--delay:.08s">
+                            Simon <span class="accent">Hallefält</span>
+                        </h1>
+                        <p class="hero-lead" data-reveal style="--delay:.16s">
+                            I build software that extends and connects CAD, PLM and ERP systems, so engineering work that
+                            used to be manual happens automatically. In my spare time I write Rust: desktop apps, chess engines and algorithms.
+                        </p>
+                        <div class="hero-actions" data-reveal style="--delay:.24s">
+                            <a class="btn btn-primary" href="#experience">
+                                See my experience
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+                            </a>
+                            <a class="btn btn-ghost" href="portfolio.html">View projects</a>
+                        </div>
                     </div>
-                    <div class="portfolio-teaser-body">
-                        <h3>DB Viewer</h3>
-                        <p>A desktop app for creating, browsing and editing SQLite databases. Released 1.0 with 245 tests, 21 languages, and smooth scrolling through millions of rows.</p>
-                        <ul class="portfolio-teaser-tags"><li>Rust</li><li>egui</li><li>SQLite</li></ul>
-                        <span class="portfolio-teaser-more">Read more &rarr;</span>
+
+                    <figure class="portrait" data-reveal style="--delay:.12s">
+                        <img src="images/me/portrait.jpg" alt="Portrait of Simon Hallefält" width="720" height="720">
+                    </figure>
+                </div>
+
+                <dl class="hero-facts" data-reveal style="--delay:.32s">
+                    <div>
+                        <dt>Currently</dt>
+                        <dd>Software Developer, Symetri<span>Consultant since September 2025</span></dd>
                     </div>
+                    <div>
+                        <dt>Education</dt>
+                        <dd>M.Sc. Computer Science &amp; Engineering<span>Lund University, 2025</span></dd>
+                    </div>
+                    <div>
+                        <dt>Main languages</dt>
+                        <dd>C#, Rust, Java, C++<span>plus Python, JavaScript and SQL</span></dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+
+        <!-- Experience -->
+        <section class="section section-alt" id="experience">
+            <div class="container">
+                <div class="section-head" data-reveal>
+                    <div>
+                        <span class="eyebrow">Experience</span>
+                        <h2 class="section-title">Where I've worked</h2>
+                    </div>
+                </div>
+
+                <ol class="timeline" role="list">
+                    <li class="timeline-item" data-reveal>
+                        <div class="timeline-meta">
+                            <span class="when">Sep 2025 – Present</span>
+                            <span>Lund, Sweden</span>
+                        </div>
+                        <article class="timeline-card is-current">
+                            <header>
+                                <div>
+                                    <h3>Software Developer (Consultant)</h3>
+                                    <p class="org">Symetri</p>
+                                </div>
+                                <span class="badge">Current</span>
+                            </header>
+                            <p>
+                                Consultant to engineering and manufacturing companies. I build software that extends and connects their CAD, PLM and ERP systems,
+                                so design work that used to be manual and error-prone happens automatically.
+                            </p>
+                            <ul class="highlights">
+                                <li>
+                                    <b>CAD automation:</b> Add-ins for Autodesk Inventor (C#) and PTC Creo (Java) that generate models from templates,
+                                    fill in properties automatically, check models against geometric constraints, and create pipes and other features
+                                    from a click on a surface. Several have interfaces driven by SQLite, so they can be reconfigured and adjusted
+                                    without changing the code.
+                                </li>
+                                <li>
+                                    <b>System integration:</b> Connected Inventor with PTC Windchill through its API and Workgroup Manager (C++),
+                                    moving data between them automatically and restricting what users can do based on rules such as lifecycle state.
+                                    Built a nightly job that processes SAP and Windchill extracts and updates a SQLite database in Autodesk Vault,
+                                    which CAD tools then use to fill in data on new models automatically as they are created.
+                                </li>
+                                <li>
+                                    <b>Data migration and analysis:</b> Tools that extract some or all of the data from every CAD model in a Vault into SQLite for analysis.
+                                    The results feed my own tools that update every selected CAD model in bulk, or prepare the data for a migration to other software.
+                                </li>
+                                <li>
+                                    <b>Product configuration:</b> Tools that read configurations from Tacton and Windchill, fetch the components,
+                                    and build a complete assembly ready to be used in a larger design.
+                                </li>
+                                <li>
+                                    <b>Faster everyday work:</b> Search and caching that make Windchill components quick to find from inside Inventor,
+                                    then add them to the workspace and place them in the assembly with a single click.
+                                </li>
+                                <li>
+                                    <b>Teamwork:</b> Long-running projects with developers in Sweden, England, Germany and India,
+                                    coordinated through Git, GitHub and Azure, with code reviews.
+                                </li>
+                            </ul>
+                            <ul class="tags" aria-label="Technologies">
+                                <li>C#</li><li>Java</li><li>C++</li><li>SQLite</li><li>Inventor</li><li>Creo</li><li>Windchill</li><li>Vault</li><li>SAP</li><li>Tacton</li>
+                            </ul>
+                        </article>
+                    </li>
+
+                    <li class="timeline-item" data-reveal>
+                        <div class="timeline-meta">
+                            <span class="when">Jun 2024 – Oct 2024</span>
+                            <span>Malmö, Sweden</span>
+                        </div>
+                        <article class="timeline-card">
+                            <header>
+                                <div>
+                                    <h3>Software Developer</h3>
+                                    <p class="org">ABB</p>
+                                </div>
+                            </header>
+                            <p>
+                                Started as an intern for a month and a half and was then extended until October.
+                                I developed testing software for ABB's new web-based sales configurator, written in <b>JavaScript</b>
+                                with automated test runs on <b>Microsoft Azure</b>.
+                            </p>
+                            <ul class="tags" aria-label="Technologies">
+                                <li>JavaScript</li><li>Azure</li><li>Test automation</li>
+                            </ul>
+                        </article>
+                    </li>
+
+                    <li class="timeline-item" data-reveal>
+                        <div class="timeline-meta">
+                            <span class="when">Oct 2023 – Nov 2024</span>
+                            <span>Lund, Sweden</span>
+                        </div>
+                        <article class="timeline-card">
+                            <header>
+                                <div>
+                                    <h3>Teaching Assistant</h3>
+                                    <p class="org">Lund University</p>
+                                </div>
+                            </header>
+                            <p>
+                                Taught course material, graded, and evaluated laboratory assignments across three course rounds.
+                            </p>
+                            <ul class="stints" role="list">
+                                <li><span>Introduction to Programming in Java</span><span class="mono">Aug – Nov 2024</span></li>
+                                <li><span>Object-oriented Modelling and Design (OMD)</span><span class="mono">Jan – Mar 2024</span></li>
+                                <li><span>Introduction to Programming in Java</span><span class="mono">Oct – Dec 2023</span></li>
+                            </ul>
+                        </article>
+                    </li>
+
+                    <li class="timeline-item" data-reveal>
+                        <div class="timeline-meta">
+                            <span class="when">Feb 2022 – May 2022</span>
+                            <span>Lund, Sweden</span>
+                        </div>
+                        <article class="timeline-card">
+                            <header>
+                                <div>
+                                    <h3>Planning and Sales</h3>
+                                    <p class="org">Lundakarnevalen</p>
+                                </div>
+                            </header>
+                            <p>
+                                Planned and organized one of the tents at the Lund Carnival, and sold tickets to the tent during the carnival.
+                            </p>
+                        </article>
+                    </li>
+                </ol>
+
+                <h3 class="subhead" data-reveal>Education</h3>
+                <div class="timeline">
+                    <div class="timeline-item" data-reveal>
+                        <div class="timeline-meta">
+                            <span class="when">Graduated 2025</span>
+                            <span>Lund, Sweden</span>
+                        </div>
+                        <article class="timeline-card">
+                            <header>
+                                <div>
+                                    <h3>Master of Science (M.Sc.), Computer Science and Engineering</h3>
+                                    <p class="org">Lund University</p>
+                                </div>
+                            </header>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section class="section" id="projects">
+            <div class="container">
+                <div class="section-head" data-reveal>
+                    <div>
+                        <span class="eyebrow">Projects</span>
+                        <h2 class="section-title">Things I've built</h2>
+                        <p class="section-lead">A selection of personal and university projects. Open one to read how it works.</p>
+                    </div>
+                    <a class="arrow-link" href="portfolio.html">
+                        All project details
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </a>
+                </div>
+
+                <div class="card-grid">
+                    <a href="portfolio.html#db-viewer" class="project-card" data-reveal>
+                        <div class="media"><img src="images/portfolio/DB-Viewer/db_viewer.png" alt=""></div>
+                        <div class="body">
+                            <h3>DB Viewer</h3>
+                            <p>A desktop app for creating, browsing and editing SQLite databases. Released 1.0 with 245 tests, 21 languages, and smooth scrolling through millions of rows.</p>
+                            <ul class="tags"><li>Rust</li><li>egui</li><li>SQLite</li></ul>
+                            <span class="more">Read more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                        </div>
+                    </a>
+                    <a href="portfolio.html#chess" class="project-card" data-reveal style="--delay:.06s">
+                        <div class="media"><img src="images/portfolio/Chess/image.png" alt=""></div>
+                        <div class="body">
+                            <h3>Chess</h3>
+                            <p>Full chess rules written from scratch, with a bitboard engine using alpha-beta pruning and a PyTorch-trained neural network for evaluating positions.</p>
+                            <ul class="tags"><li>Rust</li><li>Slint</li><li>PyTorch</li></ul>
+                            <span class="more">Read more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                        </div>
+                    </a>
+                    <a href="portfolio.html#service-robotics" class="project-card" data-reveal style="--delay:.12s">
+                        <div class="media cover"><img src="images/portfolio/ServiceRobotics/robot-web.jpg" alt=""></div>
+                        <div class="body">
+                            <h3>Service Robotics</h3>
+                            <p>An autonomous robot that navigates a labyrinth, finds cylinders and carries them out against the clock. Designed, built and programmed by our team.</p>
+                            <ul class="tags"><li>C++</li><li>Arduino</li><li>SolidWorks</li></ul>
+                            <span class="more">Read more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                        </div>
+                    </a>
+                    <a href="portfolio.html#sql-database" class="project-card" data-reveal>
+                        <div class="media"><img src="images/portfolio/SQL-cookies-factory/cookies.png" alt=""></div>
+                        <div class="body">
+                            <h3>SQL Database</h3>
+                            <p>A database for a fictional cookie factory covering recipes, ingredients, customers and deliveries, with queries that automate inventory checks.</p>
+                            <ul class="tags"><li>SQL</li></ul>
+                            <span class="more">Read more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                        </div>
+                    </a>
+                    <a href="portfolio.html#othello" class="project-card" data-reveal style="--delay:.06s">
+                        <div class="media"><img src="images/portfolio/Othello/othello.png" alt=""></div>
+                        <div class="body">
+                            <h3>Othello</h3>
+                            <p>Othello with a Raylib GUI and an alpha-beta pruning opponent. The GUI and game logic run on separate threads.</p>
+                            <ul class="tags"><li>C++</li><li>Raylib</li><li>CMake</li></ul>
+                            <span class="more">Read more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                        </div>
+                    </a>
+                    <a href="portfolio.html#connect-4" class="project-card" data-reveal style="--delay:.12s">
+                        <div class="media"><img src="images/portfolio/Connect-4/connect-4.png" alt=""></div>
+                        <div class="body">
+                            <h3>Connect-4</h3>
+                            <p>Connect-4 with five player types, from human to a hard bitboard bot using alpha-beta pruning, and a responsive multithreaded GUI.</p>
+                            <ul class="tags"><li>Rust</li><li>Slint</li></ul>
+                            <span class="more">Read more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section class="section section-alt" id="skills">
+            <div class="container">
+                <div class="section-head" data-reveal>
+                    <div>
+                        <span class="eyebrow">Skills</span>
+                        <h2 class="section-title">What I work with</h2>
+                    </div>
+                </div>
+
+                <div class="skills-grid">
+                    <div class="skill-card" data-reveal>
+                        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></div>
+                        <h3>Languages</h3>
+                        <ul class="tags"><li>C#</li><li>Rust</li><li>Java</li><li>C++</li><li>Python</li><li>JavaScript</li><li>SQL</li></ul>
+                    </div>
+                    <div class="skill-card" data-reveal style="--delay:.06s">
+                        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg></div>
+                        <h3>CAD, PLM &amp; ERP</h3>
+                        <ul class="tags"><li>Autodesk Inventor</li><li>Autodesk Vault</li><li>PTC Creo</li><li>PTC Windchill</li><li>SAP</li><li>Tacton</li></ul>
+                    </div>
+                    <div class="skill-card" data-reveal style="--delay:.12s">
+                        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+                        <h3>Frameworks &amp; libraries</h3>
+                        <ul class="tags"><li>.NET</li><li>PyTorch</li><li>scikit-learn</li><li>TensorFlow</li><li>egui</li><li>Slint</li><li>Godot</li></ul>
+                    </div>
+                    <div class="skill-card" data-reveal style="--delay:.18s">
+                        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+                        <h3>Tools &amp; platforms</h3>
+                        <ul class="tags"><li>Git</li><li>GitHub</li><li>Azure</li><li>SQLite</li><li>Jenkins</li><li>Gradle</li><li>Cargo</li><li>Visual Studio</li><li>JetBrains IDEs</li></ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section class="section" id="contact">
+            <div class="container">
+                <div class="contact-card" data-reveal>
+                    <div>
+                        <h2>Let's talk.</h2>
+                        <p>
+                            Want to talk about CAD automation, integrations or one of my projects?
+                            Reach out on LinkedIn, or browse my code on GitHub.
+                        </p>
+                    </div>
+                    <div class="actions">
+                        <a class="btn btn-primary" href="https://www.linkedin.com/in/simon-hallef%C3%A4lt-60925a206/" target="_blank" rel="noopener">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+                            LinkedIn
+                        </a>
+                        <a class="btn btn-ghost" href="https://github.com/SimonHallefelt" target="_blank" rel="noopener">
+                            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+                            GitHub
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>© <span data-year>2026</span> Simon Hallefält</p>
+            <div class="footer-links">
+                <a href="https://github.com/SimonHallefelt" target="_blank" rel="noopener" aria-label="GitHub">
+                    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
                 </a>
-                <a href="portfolio.html#chess" class="portfolio-teaser">
-                    <div class="portfolio-teaser-img-container">
-                        <img src="images/portfolio/Chess/image.png" alt="Chess game" class="portfolio-teaser-img">
-                    </div>
-                    <div class="portfolio-teaser-body">
-                        <h3>Chess</h3>
-                        <p>Full chess rules written from scratch, with a bitboard engine using alpha-beta pruning and a PyTorch-trained neural network for evaluating positions.</p>
-                        <ul class="portfolio-teaser-tags"><li>Rust</li><li>Slint</li><li>PyTorch</li></ul>
-                        <span class="portfolio-teaser-more">Read more &rarr;</span>
-                    </div>
-                </a>
-                <a href="portfolio.html#service-robotics" class="portfolio-teaser">
-                    <div class="portfolio-teaser-img-container">
-                        <img src="images/portfolio/ServiceRobotics/robot.jpg" alt="Service robot" class="portfolio-teaser-img">
-                    </div>
-                    <div class="portfolio-teaser-body">
-                        <h3>Service Robotics</h3>
-                        <p>An autonomous robot that navigates a labyrinth, finds cylinders and carries them out against the clock. Designed, built and programmed by our team.</p>
-                        <ul class="portfolio-teaser-tags"><li>C++</li><li>Arduino</li><li>SolidWorks</li></ul>
-                        <span class="portfolio-teaser-more">Read more &rarr;</span>
-                    </div>
-                </a>
-                <a href="portfolio.html#sql-database" class="portfolio-teaser">
-                    <div class="portfolio-teaser-img-container">
-                        <img src="images/portfolio/SQL-cookies-factory/cookies.png" alt="Cookies" class="portfolio-teaser-img">
-                    </div>
-                    <div class="portfolio-teaser-body">
-                        <h3>SQL Database</h3>
-                        <p>A database for a fictional cookie factory covering recipes, ingredients, customers and deliveries, with queries that automate inventory checks.</p>
-                        <ul class="portfolio-teaser-tags"><li>SQL</li></ul>
-                        <span class="portfolio-teaser-more">Read more &rarr;</span>
-                    </div>
-                </a>
-                <a href="portfolio.html#othello" class="portfolio-teaser">
-                    <div class="portfolio-teaser-img-container">
-                        <img src="images/portfolio/Othello/othello.png" alt="Othello game" class="portfolio-teaser-img">
-                    </div>
-                    <div class="portfolio-teaser-body">
-                        <h3>Othello</h3>
-                        <p>Othello with a Raylib GUI and an alpha-beta pruning opponent. The GUI and game logic run on separate threads.</p>
-                        <ul class="portfolio-teaser-tags"><li>C++</li><li>Raylib</li><li>CMake</li></ul>
-                        <span class="portfolio-teaser-more">Read more &rarr;</span>
-                    </div>
-                </a>
-                <a href="portfolio.html#connect-4" class="portfolio-teaser">
-                    <div class="portfolio-teaser-img-container">
-                        <img src="images/portfolio/Connect-4/connect-4.png" alt="Connect-4 game" class="portfolio-teaser-img">
-                    </div>
-                    <div class="portfolio-teaser-body">
-                        <h3>Connect-4</h3>
-                        <p>Connect-4 with five player types, from human to a hard bitboard bot using alpha-beta pruning, and a responsive multithreaded GUI.</p>
-                        <ul class="portfolio-teaser-tags"><li>Rust</li><li>Slint</li></ul>
-                        <span class="portfolio-teaser-more">Read more &rarr;</span>
-                    </div>
+                <a href="https://www.linkedin.com/in/simon-hallef%C3%A4lt-60925a206/" target="_blank" rel="noopener" aria-label="LinkedIn">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
                 </a>
             </div>
         </div>
-    </section>
-
-    <section class="home-previous-work">
-        <div class="home-container-previous-work">
-            <H1 class="home-previous-work-title">
-                Work Experience
-            </H1>
-            <div class="work-experiences-container">
-                <div class="work-experience-container">
-                    <h3>
-                        Symetri, Lund - Software Developer (Consultant)
-                    </h3>
-                    <p>
-                        September 2025 - Present
-                    </p>
-                    <p>
-                        Consultant to engineering and manufacturing companies. I build software that extends and connects their CAD, PLM and ERP systems,
-                        so design work that used to be manual and error-prone happens automatically.
-                    </p>
-                    <ul class="work-experience-highlights">
-                        <li>
-                            <b>CAD automation:</b> Add-ins for Autodesk Inventor (C#) and PTC Creo (Java) that generate models from templates,
-                            fill in properties automatically, check models against geometric constraints, and create pipes and other features
-                            from a click on a surface. Several have interfaces driven by SQLite, so they can be reconfigured and adjusted
-                            without changing the code.
-                        </li>
-                        <li>
-                            <b>System integration:</b> Connected Inventor with PTC Windchill through its API and Workgroup Manager (C++),
-                            moving data between them automatically and restricting what users can do based on rules such as lifecycle state.
-                            Built a nightly job that processes SAP and Windchill extracts and updates a SQLite database in Autodesk Vault,
-                            which CAD tools then use to fill in data on new models automatically as they are created.
-                        </li>
-                        <li>
-                            <b>Data migration and analysis:</b> Tools that extract some or all of the data from every CAD model in a Vault into SQLite for analysis.
-                            The results feed my own tools that update every selected CAD model in bulk, or prepare the data for a migration to other software.
-                        </li>
-                        <li>
-                            <b>Product configuration:</b> Tools that read configurations from Tacton and Windchill, fetch the components,
-                            and build a complete assembly ready to be used in a larger design.
-                        </li>
-                        <li>
-                            <b>Faster everyday work:</b> Search and caching that make Windchill components quick to find from inside Inventor,
-                            then add them to the workspace and place them in the assembly with a single click.
-                        </li>
-                        <li>
-                            <b>Teamwork:</b> Long-running projects with developers in Sweden, England, Germany and India,
-                            coordinated through Git, GitHub and Azure, with code reviews.
-                        </li>
-                    </ul>
-                    <ul class="portfolio-teaser-tags work-experience-tags">
-                        <li>C#</li><li>Java</li><li>C++</li><li>SQLite</li><li>Inventor</li><li>Creo</li><li>Windchill</li><li>Vault</li><li>SAP</li><li>Tacton</li>
-                    </ul>
-                </div>
-                <div class="work-experience-container">
-                    <h3>
-                        ABB, Malmö - Software Developer
-                    </h3>
-                    <p>
-                        June 2024 - October 2024
-                    </p>
-                    <p>
-                        Worked as an intern for a month and a half, then got an extension until October.  
-                        During this time, I developed testing software for their new web-based sales configurator. 
-                        The solution was developed in JavaScript and featured automated execution powered by Microsoft Azure.
-                    </p>
-                </div>
-                <div class="work-experience-container">
-                    <h3>
-                        Lund University - Teaching Assistant
-                    </h3>
-                    <p>
-                        August 2024 - November 2024
-                    </p>
-                    <p>
-                        Worked as a teaching assistant in the course Introduction to Programming in Java. 
-                        Responsibilities included teaching course material, grading, and evaluating laboratory assignments.
-                    </p>
-                </div>
-                <div class="work-experience-container">
-                    <h3>
-                        Lund University - Teaching Assistant
-                    </h3>
-                    <p>
-                        January 2024 - Mars 2024
-                    </p>
-                    <p>
-                        Worked as a teaching assistant in the course Object-oriented Modelling and Design (OMD). 
-                        Responsibilities included teaching course material, grading, and evaluating laboratory assignments.
-                    </p>
-                </div>
-                <div class="work-experience-container">
-                    <h3>
-                        Lund University - Teaching Assistant
-                    </h3>
-                    <p>
-                        October 2023 - December 2023
-                    </p>
-                    <p>
-                        Worked as a teaching assistant in the course Introduction to Programming in Java. 
-                        Responsibilities included teaching course material, grading, and evaluating laboratory assignments.
-                    </p>
-                </div>
-                <div class="work-experience-container">
-                    <h3>
-                        Lundakarnevalen - Planning and Sales
-                    </h3>
-                    <p>
-                        February 2022 - May 2022
-                    </p>
-                    <p>
-                        I worked on the planning and organization of one of the tents at the Lund Carnival (Lundakarnevalen). 
-                        My role also included selling tickets to the tent during the carnival.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="home-end-section">
-        <div class="home-container-end-section">
-            <H1 class="home-end-section-title">
-                Links
-            </H1>
-            <div class="Links-container">
-                <a href="https://github.com/SimonHallefelt">GitHub</a>
-                <a href="https://www.linkedin.com/in/simon-hallef%C3%A4lt-60925a206/">LinkedIn</a>
-            </div>
-        </div>
-    </section>
-
-    <script>
-        // add animations that run when visible
-        const observer = new IntersectionObserver((entries) =>{
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.animation = 'fade-in-upwards 3s forwards';
-                }
-            })
-        })
-
-        observer.observe(document.querySelector('.programming-knowledge-title'))
-        observer.observe(document.querySelector('.knowledge-container'))
-        document.querySelectorAll('.portfolio-teaser').forEach(el => observer.observe(el))
-    </script>
+    </footer>
 </body>
+
+</html>

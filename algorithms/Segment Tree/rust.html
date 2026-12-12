@@ -1,0 +1,57 @@
+// Segment tree: change one element or combine any range of elements, both in O(log n).
+// Works for any associative operation: sum, min, max, gcd, ...
+// The values sit in the leaves and every inner node combines the two nodes below it.
+//
+//     let mut sums = SegmentTree::new(n, 0, |a, b| a + b);
+//     let mut mins = SegmentTree::new(n, i64::MAX, |a, b| a.min(b));
+struct SegmentTree<T, F> {
+    tree: Vec<T>,
+    size: usize,
+    identity: T,
+    combine: F,
+}
+
+impl<T: Copy, F: Fn(T, T) -> T> SegmentTree<T, F> {
+    // `identity` must not change a value when combined with it (0 for sum, MAX for min, ...)
+    fn new(n: usize, identity: T, combine: F) -> Self {
+        let size = n.max(1).next_power_of_two();
+        SegmentTree { tree: vec![identity; 2 * size], size, identity, combine }
+    }
+
+    // Set the element at `pos` to `value`
+    fn update(&mut self, pos: usize, value: T) {
+        self.update_in(1, 0, self.size - 1, pos, value);
+    }
+
+    // Combine the elements from `left` to `right`, inclusive
+    fn query(&self, left: usize, right: usize) -> T {
+        self.query_in(1, 0, self.size - 1, left, right)
+    }
+
+    fn update_in(&mut self, node: usize, l: usize, r: usize, pos: usize, value: T) {
+        if l == r {
+            self.tree[node] = value;
+            return;
+        }
+        let m = l + (r - l) / 2;
+        if pos <= m {
+            self.update_in(2 * node, l, m, pos, value);
+        } else {
+            self.update_in(2 * node + 1, m + 1, r, pos, value);
+        }
+        self.tree[node] = (self.combine)(self.tree[2 * node], self.tree[2 * node + 1]);
+    }
+
+    fn query_in(&self, node: usize, l: usize, r: usize, ql: usize, qr: usize) -> T {
+        if qr < l || r < ql {
+            self.identity // no overlap
+        } else if ql <= l && r <= qr {
+            self.tree[node] // fully inside the query
+        } else {
+            let m = l + (r - l) / 2;
+            let left = self.query_in(2 * node, l, m, ql, qr);
+            let right = self.query_in(2 * node + 1, m + 1, r, ql, qr);
+            (self.combine)(left, right)
+        }
+    }
+}

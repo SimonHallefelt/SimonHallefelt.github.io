@@ -1,138 +1,85 @@
 <!DOCTYPE html>
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Simon Hallefält</title>
-
+    <title>Algorithms · Simon Hallefält</title>
+    <meta name="description" content="Classic algorithms implemented by Simon Hallefält in Rust, Java, C++ and JavaScript.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="prism.css">
+    <script>
+        (function () {
+            var d = document.documentElement, t;
+            try { t = localStorage.getItem('theme'); } catch (e) {}
+            var q = location.search.match(/[?&]theme=(dark|light)/);
+            if (q) t = q[1];
+            if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            d.dataset.theme = t;
+            if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !/[?&]static\b/.test(location.search)) d.classList.add('js-reveal');
+        })();
+    </script>
+    <script src="js/main.js" defer></script>
+    <script src="prism.js" defer></script>
+    <script src="js/algorithms.js" defer></script>
 </head>
 
 <body>
-    <div id="navbar-container"></div>
-    <script>
-        fetch('html/navbar.html')
-            .then(response => response.text())
-            .then(data => {
-                document.getElementById('navbar-container').innerHTML = data
-            })
-            .catch(error => console.error('Error loading navbar:', error))
-    </script>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <h2 class="algorithms-title">All the algorithms have been implemented by me</h2>
-
-    <!-- <div class="algorithms-container">
-        <div id="algorithm-container" class="algorithm-container" data-algorithm="BFS">
-            <h3 class="algorithm-title">BFS</h3>
-            <nav class="algorithm-languages-buttons">
-                <button class="algorithm-language-button"> Java</button>
-                <button class="algorithm-language-button"> Rust</button>
+    <header class="site-header" data-header>
+        <div class="container nav">
+            <a class="brand" href="index.html" aria-label="Simon Hallefält, home">
+                <span class="brand-mark" aria-hidden="true">SH</span>
+                <span class="brand-name">Simon Hallefält</span>
+            </a>
+            <nav class="nav-links" id="nav-links" aria-label="Main">
+                <a href="index.html">Home</a>
+                <a href="portfolio.html">Projects</a>
+                <a href="algorithms.html" aria-current="page">Algorithms</a>
+                <a href="games.html">Games</a>
             </nav>
-
-            <div class="algorithm-code">
-                <pre> 
-                <code class="language-java">
-                    private ArrayList&lt;Integer&gt; bfs(HashMap&lt;Integer, HashSet&lt;Integer&gt;&gt; graf, int startNode, int endNode) {
-                        Queue&lt;Integer&gt; possibleRouts = new LinkedList&lt;&gt;();
-                        HashMap&lt;Integer, Integer&gt; pastNodes = new HashMap&lt;&gt;();
-                        ArrayList&lt;Integer&gt; path = new ArrayList&lt;&gt;();
-                        if(startNode != endNode) possibleRouts.add(startNode);
-
-                        outer: while(!possibleRouts.isEmpty()){
-                            int v = possibleRouts.poll();
-                            for(int s : graf.get(v)){
-                                if(!pastNodes.containsKey(s)){
-                                    possibleRouts.add(s);
-                                    pastNodes.put(s, v);
-                                    if(s == endNode){
-                                        while(true){
-                                            path.add(s);
-                                            if(s == startNode) break outer;
-                                            s = pastNodes.get(s);
-                                        }
-                                    }
-                                }
-                            }
-                        }
-
-                        Collections.reverse(path);
-                        return path;
-                    }
-                </code>
-                </pre>
+            <div class="nav-actions">
+                <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle dark mode">
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                </button>
+                <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+                    <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                    <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                </button>
             </div>
         </div>
-    </div>  -->
-    <div id="algorithms-container" class="algorithms-container">
+    </header>
 
-        <script src="prism.js"></script>
-        <script>
-            const algorithms = {
-                "BFS" : ["java", "rust", "javaScript", "c++"], // https://open.kattis.com/problems/erdosnumbers
-                "Stable Matchings" : ["rust"],
-                "Greatest Common Divider": ["rust"],
-                "Strongly Connected Component": ["rust"]
-            }
-    
-            makeAlgorithmsContainers()
-            function makeAlgorithmsContainers() {
-                const algorithmsContainer = document.getElementById('algorithms-container');
-                Object.keys(algorithms).forEach(algorithm => {
-                    const algorithmContainer = document.createElement('div')
-                    algorithmContainer.classList.add("algorithm-container")
-                    algorithmContainer.setAttribute('id', 'algorithm-container')
-                    algorithmContainer.setAttribute('data-algorithm', algorithm)
+    <main id="main">
+        <section class="page-hero">
+            <div class="container">
+                <span class="eyebrow">Algorithms</span>
+                <h1>Algorithms, by hand</h1>
+                <p>Classic algorithms I have implemented myself, some in several languages. Switch language with the tabs above each listing.</p>
+                <ul class="jump-links" id="algo-jump" aria-label="Jump to algorithm"></ul>
+            </div>
+        </section>
 
-                    const algorithmTitle = document.createElement('h3')
-                    algorithmTitle.classList.add('algorithm-title')
-                    algorithmTitle.textContent = algorithm.toUpperCase()
-                    algorithmContainer.appendChild(algorithmTitle)
+        <div class="container algo-list" id="algorithms">
+            <noscript><p>The code listings need JavaScript to load.</p></noscript>
+        </div>
+    </main>
 
-                    const algorithmLanguagesButtons = document.createElement('nav')
-                    algorithmLanguagesButtons.classList.add('algorithm-languages-buttons')
-                    algorithms[algorithm].forEach(language => {
-                        const algorithmLanguageButton = document.createElement('button')
-                        algorithmLanguageButton.classList.add('algorithm-language-button')
-                        algorithmLanguageButton.textContent = language
-                        algorithmLanguageButton.addEventListener('click', () => {
-                            addAlgorithmCode(algorithm, language);
-                        });
-                        algorithmContainer.appendChild(algorithmLanguageButton)
-                    })
-                    algorithmContainer.appendChild(algorithmLanguagesButtons)
-
-                    const algorithmCode = document.createElement('div')
-                    algorithmCode.classList.add('algorithm-code')
-                    algorithmCode.setAttribute('id', 'algorithm-code-'+algorithm)
-                    const pre = document.createElement('pre')
-                    const code = document.createElement('code')
-                    code.classList.add('language-' + algorithms[algorithm][0])
-                    code.setAttribute('id', 'algorithm-code-container-'+algorithm)
-                    pre.appendChild(code)
-                    algorithmCode.appendChild(pre)
-                    algorithmContainer.appendChild(algorithmCode)
-
-                    algorithmsContainer.appendChild(algorithmContainer)
-
-                    addAlgorithmCode(algorithm, algorithms[algorithm][0])
-                })
-            }
-
-            function addAlgorithmCode(algorithm, language) {
-                fetch('algorithms/' + algorithm + "/" + language + ".html")
-                    .then(response => response.text())
-                    .then(data => {
-                        const codeContainer = document.getElementById('algorithm-code-container-' + algorithm)
-                        codeContainer.innerHTML = data.replace(/</g, "&lt;").replace(/>/g, "&gt;")
-                        codeContainer.classList.remove(...codeContainer.classList)
-                        codeContainer.classList.add('language-' + language)
-                        Prism.highlightElement(codeContainer);
-                    })
-                    .catch(error => console.error('Error loading algorithm-code-' + algorithm, "for language", language))
-            }
-        </script>
-        
-    </div>
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>© <span data-year>2026</span> Simon Hallefält</p>
+            <div class="footer-links">
+                <a href="https://github.com/SimonHallefelt" target="_blank" rel="noopener" aria-label="GitHub">
+                    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+                </a>
+                <a href="https://www.linkedin.com/in/simon-hallef%C3%A4lt-60925a206/" target="_blank" rel="noopener" aria-label="LinkedIn">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+                </a>
+            </div>
+        </div>
+    </footer>
 </body>
+
+</html>

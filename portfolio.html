@@ -1,181 +1,291 @@
 <!DOCTYPE html>
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Simon Hallefält</title>
-
+    <title>Projects · Simon Hallefält</title>
+    <meta name="description" content="Projects by Simon Hallefält: a SQLite desktop app in Rust, a chess engine with a neural network, an autonomous robot, and more.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="prism.css">
+    <script>
+        (function () {
+            var d = document.documentElement, t;
+            try { t = localStorage.getItem('theme'); } catch (e) {}
+            var q = location.search.match(/[?&]theme=(dark|light)/);
+            if (q) t = q[1];
+            if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            d.dataset.theme = t;
+            if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !/[?&]static\b/.test(location.search)) d.classList.add('js-reveal');
+        })();
+    </script>
+    <script src="js/main.js" defer></script>
 </head>
 
 <body>
-    <div id="navbar-container"></div>
-    <script>
-        fetch('html/navbar.html')
-            .then(response => response.text())
-            .then(data => {
-                document.getElementById('navbar-container').innerHTML = data
-            })
-            .catch(error => console.error('Error loading navbar:', error))
-    </script>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <section class="portfolio">
-        <!-- summery of the portfolio -->
-        <div class="portfolio-summary-container">
-            <h2 class="portfolio-projects-summary-title">
-                PORTFOLIO SUMMARY
-            </h2>
-            <div class="portfolio-projects-summary-container">
-                <div class="portfolio-project-summary-container" id="db-viewer">
-                    <img src="images/portfolio/DB-Viewer/db_viewer.png" alt="DB-Viewer-icon" class="portfolio-project-summary-img">
-                    <div class="portfolio-project-summary-text">
-                        <h3>DB Viewer</h3>
-                        <p>
-                            A complete desktop application for creating, browsing and editing
-                            <b>SQLite</b> databases, written in <b>Rust</b> with <b>egui</b> and <b>rusqlite</b>.
-                            I took it from idea to a released 1.0 product: roughly 31,000 lines of code,
-                            245 automated tests, and downloadable releases for both <b>Linux</b> and <b>Windows</b>,
-                            available in 21 languages.
-                        </p>
-                        <br>
-                        <p>
-                            Performance and data safety were the core goals. The data grid loads rows lazily,
-                            so tables with millions of rows scroll smoothly. Queries run on a background thread
-                            that can be stopped at any time. Every edit is collected in a savepoint and only written
-                            to disk when the user chooses, with undo for each change.
-                            Table changes that SQLite's ALTER TABLE cannot make are done by rebuilding the table,
-                            keeping its data, indices, triggers and constraints.
-                        </p>
-                        <br>
-                        <p>
-                            I also made deliberate engineering trade-offs. I replaced an early GPUI prototype
-                            with egui, which cut the dependency tree from over 700 crates. The code base forbids
-                            <b>unsafe</b> code, and reproducible release builds are made in <b>podman</b> containers.
-                            <a href="https://github.com/SimonHallefelt/DB_Viewer" target="_blank">View on GitHub</a>
-                        </p>
-                    </div>
-                </div>
-                <div class="portfolio-project-summary-container" id="chess">
-                    <img src="images/portfolio/Chess/image.png" alt="Chess-game" class="portfolio-project-summary-img">
-                    <div class="portfolio-project-summary-text">
-                        <h3>Chess</h3>
-                        <p>
-                            A complete chess game written from scratch in <b>Rust</b>, with a graphical interface
-                            built in <b>Slint</b>. It implements the full rules of chess myself, with no chess library:
-                            check and checkmate, castling, en passant, promotion to any piece,
-                            and draws by stalemate, threefold repetition and the fifty-move rule.
-                            Each side can be played by a human, a random player, or one of two chess engines.
-                        </p>
-                        <br>
-                        <p>
-                            The strongest engine, Bit-Bot, represents the board as <b>bitboards</b>: one 64-bit integer
-                            per piece type, so moves are generated with fast bitwise operations.
-                            It searches five moves ahead with <b>alpha-beta pruning</b> and caches positions
-                            it has already evaluated in a transposition table.
-                            The game logic runs on its own thread, separate from the GUI,
-                            so the interface stays responsive while the engine thinks.
-                        </p>
-                        <br>
-                        <p>
-                            I also experimented with machine learning. I had the engines play many games in parallel
-                            to generate training data, then trained a neural network in <b>Python</b> with <b>PyTorch</b>
-                            to evaluate board positions.
-                            <a href="https://github.com/SimonHallefelt/Schack" target="_blank">View on GitHub</a>
-                        </p>
-                    </div>
-                </div>
-                <div class="portfolio-project-summary-container" id="service-robotics">
-                    <img src="images/portfolio/ServiceRobotics/robot.jpg" alt="ServiceRobotics-robot" class="portfolio-project-summary-img">
-                    <div class="portfolio-project-summary-text">
-                        <h3>Service Robotics</h3>
-                        <p>
-                            Built, designed and programmed a robot that is capable of 
-                            to navigating a labyrinth, locate objects within it (cylinders), and 
-                            carry them out of the labyrinth while meeting time constraints.
-                        </p>
-                        <br>
-                        <p>
-                            The robot’s brain was an <b>Arduino</b> programmed in <b>C++</b>.
-                            Ultrasonic and reflectivity sensors were utilized for navigation.
-                            The wooden components were designed using <b>SolidWorks</b> and cutout using a laser cutter.
-                        </p>
-                    </div>
-                </div>
-                <div class="portfolio-project-summary-container" id="sql-database">
-                    <img src="images/portfolio/SQL-cookies-factory/cookies.png" alt="Cookies" class="portfolio-project-summary-img">
-                    <div class="portfolio-project-summary-text">
-                        <h3>SQL database</h3>
-                        <p>
-                            <p>
-                                Designed and programmed an <b>SQL</b> database for a fictional cookie factory. 
-                                The project involved creating a robust system to manage various aspects of the factory, 
-                                including multiple recipes, ingredients, customers, and transportation logistics. 
-                                Additionally, SQL queries were developed to automate key processes, 
-                                such as checking inventory levels to ensure sufficient ingredients for 
-                                fulfilling orders, among other functionalities.
-                            </p>
-                        </p>
-                    </div>
-                </div>
-                <div class="portfolio-project-summary-container" id="othello">
-                    <img src="images/portfolio/Othello/othello.png" alt="Othello-game" class="portfolio-project-summary-img">
-                    <div class="portfolio-project-summary-text">
-                        <h3>Othello</h3>
-                        <p>
-                            <p>
-                                This is an Othello game built with <b>C++</b>, featuring <b>Raylib</b> for its graphical user interface. 
-                                The game supports three distinct types of players: a manual player, a 
-                                random player, and a smart player that uses alpha-beta pruning to determine the best move. 
-                                <br> 
-                                The project is built using <b>CMake</b> and utilizes <b>vcpkg</b> to manage the Raylib library. 
-                                Both the GUI and game logic run on separate threads, sharing the GameInfo class through a 
-                                smart pointer (<b>shared_ptr</b>).
-                            </p>
-                        </p>
-                    </div>
-                </div>
-                <div class="portfolio-project-summary-container" id="connect-4">
-                    <img src="images/portfolio/Connect-4/connect-4.png" alt="Connect-4-game" class="portfolio-project-summary-img">
-                    <div class="portfolio-project-summary-text">
-                        <h3>Connect-4</h3>
-                        <p>
-                            <p>
-                                This is a Connect-4 game featuring a graphical user interface (GUI) and five player types: human, random, bot, bit bot (easy), and bit bot (hard). 
-                                The game is developed in <b>Rust</b> and utilizes <b>Slint</b> to create the GUI. 
-                                <br>
-                                The bit bot (hard) employs both alpha-beta pruning and bit boards to determine the best move.
-                                The GUI and the game are run on different threads to ensure a responsive GUI.
-                            </p>
-                        </p>
-                    </div>
-                </div>
+    <header class="site-header" data-header>
+        <div class="container nav">
+            <a class="brand" href="index.html" aria-label="Simon Hallefält, home">
+                <span class="brand-mark" aria-hidden="true">SH</span>
+                <span class="brand-name">Simon Hallefält</span>
+            </a>
+            <nav class="nav-links" id="nav-links" aria-label="Main">
+                <a href="index.html">Home</a>
+                <a href="portfolio.html" aria-current="page">Projects</a>
+                <a href="algorithms.html">Algorithms</a>
+                <a href="games.html">Games</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle dark mode">
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                </button>
+                <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+                    <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                    <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                </button>
             </div>
         </div>
-        
-        <!-- details of the portfolio -->
-        <div class="portfolio-projects-container">
-            <h2 class="portfolio-projects-title">
-                PORTFOLIO DETAILS
-            </h2>
-            <!-- <div class="portfolio-project-container">
-                <img src="images/portfolio/ServiceRobotics/robot.jpg" alt="ServiceRobotics-robot" class="portfolio-project-img">
+    </header>
 
-                <div class="portfolio-project-text">
-                    <h3>Service Robotics</h3>
-                    <p>
-                        In the image, you can see a autonomous robot that was designed and programmed 
-                        to navigate a labyrinth, locate objects within it (cylinders), and 
-                        carry them out of the labyrinth while meeting time constraints.
-                    </p>
-                    <br>
-                    <p>
-                        Todo!
-                    </p>
+    <main id="main">
+        <section class="page-hero">
+            <div class="container">
+                <span class="eyebrow">Projects</span>
+                <h1>Things I've built</h1>
+                <p>Personal and university projects, from a released desktop application to game engines and a robot.</p>
+                <ul class="jump-links" aria-label="Jump to project">
+                    <li><a href="#db-viewer">DB Viewer</a></li>
+                    <li><a href="#chess">Chess</a></li>
+                    <li><a href="#service-robotics">Service Robotics</a></li>
+                    <li><a href="#sql-database">SQL Database</a></li>
+                    <li><a href="#othello">Othello</a></li>
+                    <li><a href="#connect-4">Connect-4</a></li>
+                </ul>
+            </div>
+        </section>
+
+        <div class="container projects">
+            <article class="project" id="db-viewer">
+                <div class="project-media" data-reveal>
+                    <div class="media"><img src="images/portfolio/DB-Viewer/db_viewer.png" alt="DB Viewer application icon"></div>
                 </div>
-            </div> -->
-        </div>
-    </section>
+                <div data-reveal style="--delay:.08s">
+                    <span class="project-index">01 · Desktop application</span>
+                    <h2>DB Viewer</h2>
+                    <p class="summary">
+                        A complete desktop application for creating, browsing and editing SQLite databases,
+                        which I took from idea to a released 1.0.
+                    </p>
+                    <ul class="tags"><li>Rust</li><li>egui</li><li>rusqlite</li><li>SQLite</li><li>Podman</li></ul>
 
+                    <dl class="stats">
+                        <div><dt>Lines of code</dt><dd>~31k</dd></div>
+                        <div><dt>Automated tests</dt><dd>245</dd></div>
+                        <div><dt>Languages</dt><dd>21</dd></div>
+                        <div><dt>Platforms</dt><dd>Linux, Windows</dd></div>
+                    </dl>
+
+                    <div class="project-text">
+                        <h3>Performance and data safety</h3>
+                        <p>
+                            These were the core goals. The data grid loads rows lazily, so tables with millions of rows scroll smoothly.
+                            Queries run on a background thread that can be stopped at any time. Every edit is collected in a savepoint and only
+                            written to disk when the user chooses, with undo for each change. Table changes that SQLite's <code>ALTER TABLE</code>
+                            cannot make are done by rebuilding the table, keeping its data, indices, triggers and constraints.
+                        </p>
+                        <h3>Engineering trade-offs</h3>
+                        <p>
+                            I replaced an early GPUI prototype with <b>egui</b>, which cut the dependency tree from over 700 crates.
+                            The code base forbids <b>unsafe</b> code, and reproducible release builds are made in <b>Podman</b> containers.
+                        </p>
+                    </div>
+
+                    <div class="links">
+                        <a class="btn btn-primary btn-sm" href="https://github.com/SimonHallefelt/DB_Viewer" target="_blank" rel="noopener">
+                            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+                            View on GitHub
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project" id="chess">
+                <div class="project-media" data-reveal>
+                    <div class="media"><img src="images/portfolio/Chess/image.png" alt="The chess game's board and interface"></div>
+                </div>
+                <div data-reveal style="--delay:.08s">
+                    <span class="project-index">02 · Game &amp; engine</span>
+                    <h2>Chess</h2>
+                    <p class="summary">
+                        A complete chess game written from scratch, with no chess library, two engines of my own,
+                        and a neural network for evaluating positions.
+                    </p>
+                    <ul class="tags"><li>Rust</li><li>Slint</li><li>Python</li><li>PyTorch</li></ul>
+
+                    <dl class="stats">
+                        <div><dt>Player types</dt><dd>4</dd></div>
+                        <div><dt>Search depth</dt><dd>5 moves</dd></div>
+                        <div><dt>Board</dt><dd>Bitboards</dd></div>
+                    </dl>
+
+                    <div class="project-text">
+                        <h3>The rules</h3>
+                        <p>
+                            Every rule is implemented by hand: check and checkmate, castling, en passant, promotion to any piece,
+                            and draws by stalemate, threefold repetition and the fifty-move rule. Each side can be played by a human,
+                            a random player, or one of two chess engines. The interface is built in <b>Slint</b>.
+                        </p>
+                        <h3>The engine</h3>
+                        <p>
+                            The strongest engine, Bit-Bot, represents the board as <b>bitboards</b>: one 64-bit integer per piece type,
+                            so moves are generated with fast bitwise operations. It searches five moves ahead with <b>alpha-beta pruning</b>
+                            and caches positions it has already evaluated in a transposition table. The game logic runs on its own thread,
+                            so the interface stays responsive while the engine thinks.
+                        </p>
+                        <h3>Machine learning</h3>
+                        <p>
+                            I had the engines play many games in parallel to generate training data, then trained a neural network
+                            in <b>Python</b> with <b>PyTorch</b> to evaluate board positions.
+                        </p>
+                    </div>
+
+                    <div class="links">
+                        <a class="btn btn-primary btn-sm" href="https://github.com/SimonHallefelt/Schack" target="_blank" rel="noopener">
+                            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+                            View on GitHub
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project" id="service-robotics">
+                <div class="project-media" data-reveal>
+                    <div class="media cover tall"><img src="images/portfolio/ServiceRobotics/robot-web.jpg" alt="The finished robot: a laser-cut wooden chassis with an Arduino, servos, ultrasonic sensors and a tipping cargo bed" loading="lazy"></div>
+                </div>
+                <div data-reveal style="--delay:.08s">
+                    <span class="project-index">03 · Robotics · University team project</span>
+                    <h2>Service Robotics</h2>
+                    <p class="summary">
+                        A robot we designed, built and programmed to navigate a labyrinth, find the cylinders inside it,
+                        and carry them out before time runs out.
+                    </p>
+                    <ul class="tags"><li>C++</li><li>Arduino</li><li>SolidWorks</li><li>Laser cutting</li></ul>
+
+                    <div class="project-text">
+                        <h3>How it works</h3>
+                        <p>
+                            The robot's brain is an <b>Arduino</b> programmed in <b>C++</b>. It navigates with ultrasonic sensors
+                            and reflectance sensors. We designed the wooden parts in <b>SolidWorks</b> and cut them out with a laser cutter.
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project" id="sql-database">
+                <div class="project-media" data-reveal>
+                    <div class="media"><img src="images/portfolio/SQL-cookies-factory/cookies.png" alt="Illustration of cookies" loading="lazy"></div>
+                </div>
+                <div data-reveal style="--delay:.08s">
+                    <span class="project-index">04 · Database design</span>
+                    <h2>SQL Database</h2>
+                    <p class="summary">
+                        A database for a fictional cookie factory, covering recipes, ingredients, customers and deliveries.
+                    </p>
+                    <ul class="tags"><li>SQL</li><li>Database design</li></ul>
+
+                    <div class="project-text">
+                        <h3>What it does</h3>
+                        <p>
+                            I designed the schema and wrote the <b>SQL</b> to manage the factory's recipes, ingredients, customers and
+                            transport logistics. Queries automate key processes, such as checking that there are enough ingredients in stock
+                            to fulfil an order.
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project" id="othello">
+                <div class="project-media" data-reveal>
+                    <div class="media"><img src="images/portfolio/Othello/othello.png" alt="The Othello game board" loading="lazy"></div>
+                </div>
+                <div data-reveal style="--delay:.08s">
+                    <span class="project-index">05 · Game</span>
+                    <h2>Othello</h2>
+                    <p class="summary">
+                        Othello in C++ with a Raylib interface and three kinds of players, including an opponent that uses alpha-beta pruning.
+                    </p>
+                    <ul class="tags"><li>C++</li><li>Raylib</li><li>CMake</li><li>vcpkg</li></ul>
+
+                    <div class="project-text">
+                        <h3>Players</h3>
+                        <p>
+                            You can play against a human, a random player, or a smart player that uses <b>alpha-beta pruning</b> to choose the best move.
+                        </p>
+                        <h3>Architecture</h3>
+                        <p>
+                            The project is built with <b>CMake</b> and uses <b>vcpkg</b> to manage Raylib. The GUI and game logic run on
+                            separate threads and share game state through a smart pointer (<code>shared_ptr</code>).
+                        </p>
+                    </div>
+                    <div class="links">
+                        <a class="btn btn-primary btn-sm" href="https://github.com/SimonHallefelt/Othello" target="_blank" rel="noopener">
+                            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+                            View on GitHub
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project" id="connect-4">
+                <div class="project-media" data-reveal>
+                    <div class="media"><img src="images/portfolio/Connect-4/connect-4.png" alt="The Connect-4 game board" loading="lazy"></div>
+                </div>
+                <div data-reveal style="--delay:.08s">
+                    <span class="project-index">06 · Game</span>
+                    <h2>Connect-4</h2>
+                    <p class="summary">
+                        Connect-4 in Rust with a Slint interface and five player types, from human to a hard bitboard bot.
+                    </p>
+                    <ul class="tags"><li>Rust</li><li>Slint</li></ul>
+
+                    <div class="project-text">
+                        <h3>Players</h3>
+                        <p>
+                            Human, random, bot, bit bot (easy) and bit bot (hard). The hardest bot combines <b>bitboards</b> with
+                            <b>alpha-beta pruning</b> to find the best move.
+                        </p>
+                        <h3>Architecture</h3>
+                        <p>
+                            The GUI and the game run on different threads, so the interface stays responsive while the bots think.
+                        </p>
+                    </div>
+                    <div class="links">
+                        <a class="btn btn-primary btn-sm" href="https://github.com/SimonHallefelt/connect-4" target="_blank" rel="noopener">
+                            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+                            View on GitHub
+                        </a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>© <span data-year>2026</span> Simon Hallefält</p>
+            <div class="footer-links">
+                <a href="https://github.com/SimonHallefelt" target="_blank" rel="noopener" aria-label="GitHub">
+                    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+                </a>
+                <a href="https://www.linkedin.com/in/simon-hallef%C3%A4lt-60925a206/" target="_blank" rel="noopener" aria-label="LinkedIn">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+                </a>
+            </div>
+        </div>
+    </footer>
 </body>
+
+</html>

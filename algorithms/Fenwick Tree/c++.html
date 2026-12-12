@@ -1,0 +1,33 @@
+#include <vector>
+
+// Fenwick tree (binary indexed tree): add to an element and get the sum of a range,
+// both in O(log n). Works for any type with + and -, such as int, long long or double.
+template <typename T>
+class Fenwick {
+public:
+    explicit Fenwick(int n) : tree(n + 1, T{}) {}
+
+    explicit Fenwick(const std::vector<T>& values) : Fenwick((int)values.size()) {
+        for (int i = 0; i < (int)values.size(); i++) add(i, values[i]);
+    }
+
+    // Add `delta` to the element at index i (0-based)
+    void add(int i, T delta) {
+        for (i++; i < (int)tree.size(); i += i & -i) tree[i] += delta;
+    }
+
+    // Sum of the elements in [0, i]
+    T prefixSum(int i) const {
+        T total{};
+        for (i++; i > 0; i -= i & -i) total += tree[i];
+        return total;
+    }
+
+    // Sum of the elements in [left, right]
+    T rangeSum(int left, int right) const {
+        return prefixSum(right) - prefixSum(left - 1);
+    }
+
+private:
+    std::vector<T> tree; // tree[i] holds the sum of the (i & -i) elements ending at i
+};

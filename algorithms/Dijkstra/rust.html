@@ -1,0 +1,26 @@
+use std::cmp::Reverse;
+use std::collections::BinaryHeap;
+
+// Dijkstra's algorithm: the shortest distance from `start` to every node.
+// graph[u] lists (v, weight) for every edge u -> v. Weights must be non-negative.
+// Returns None for nodes that cannot be reached.
+fn dijkstra(graph: &[Vec<(usize, u64)>], start: usize) -> Vec<Option<u64>> {
+    let mut dist = vec![None; graph.len()];
+    let mut queue = BinaryHeap::new();
+    queue.push(Reverse((0, start)));
+
+    // Always expand the closest node not yet settled
+    while let Some(Reverse((d, node))) = queue.pop() {
+        if dist[node].is_some() {
+            continue; // already reached by a shorter path
+        }
+        dist[node] = Some(d);
+
+        for &(next, weight) in &graph[node] {
+            if dist[next].is_none() {
+                queue.push(Reverse((d + weight, next)));
+            }
+        }
+    }
+    dist
+}

@@ -1,0 +1,28 @@
+use std::cmp::Ordering;
+
+// Suffix array: the start index of every suffix of `text`, in sorted order.
+// Works on any slice of comparable items, e.g. "banana".as_bytes().
+// Built by sorting the suffixes directly: O(n² log n) in the worst case, but short and simple.
+fn suffix_array<T: Ord>(text: &[T]) -> Vec<usize> {
+    let mut suffixes: Vec<usize> = (0..text.len()).collect();
+    suffixes.sort_by(|&a, &b| text[a..].cmp(&text[b..]));
+    suffixes
+}
+
+// Find `pattern` in `text` by binary searching the suffix array, in O(m log n).
+// Returns the position of one occurrence, or None if the pattern does not occur.
+fn find<T: Ord>(text: &[T], suffixes: &[usize], pattern: &[T]) -> Option<usize> {
+    let (mut left, mut right) = (0, suffixes.len());
+    while left < right {
+        let mid = (left + right) / 2;
+        let suffix = &text[suffixes[mid]..];
+        if suffix.starts_with(pattern) {
+            return Some(suffixes[mid]);
+        }
+        match suffix.cmp(pattern) {
+            Ordering::Less => left = mid + 1,
+            _ => right = mid,
+        }
+    }
+    None
+}

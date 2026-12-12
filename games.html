@@ -1,301 +1,129 @@
 <!DOCTYPE html>
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Simon Hallefält</title>
-
+    <title>Sudoku · Simon Hallefält</title>
+    <meta name="description" content="Play Sudoku in the browser: a puzzle generator and game written in plain JavaScript by Simon Hallefält.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
+    <script>
+        (function () {
+            var d = document.documentElement, t;
+            try { t = localStorage.getItem('theme'); } catch (e) {}
+            var q = location.search.match(/[?&]theme=(dark|light)/);
+            if (q) t = q[1];
+            if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            d.dataset.theme = t;
+            if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !/[?&]static\b/.test(location.search)) d.classList.add('js-reveal');
+        })();
+    </script>
+    <script src="js/main.js" defer></script>
+    <script src="js/sudoku.js" defer></script>
 </head>
 
 <body>
-    <div id="navbar-container"></div>
-    <script>
-        fetch('html/navbar.html')
-            .then(response => response.text())
-            .then(data => {
-                document.getElementById('navbar-container').innerHTML = data;
-            })
-            .catch(error => console.error('Error loading navbar:', error));
-    </script>
+    <a class="skip-link" href="#main">Skip to content</a>
 
+    <header class="site-header" data-header>
+        <div class="container nav">
+            <a class="brand" href="index.html" aria-label="Simon Hallefält, home">
+                <span class="brand-mark" aria-hidden="true">SH</span>
+                <span class="brand-name">Simon Hallefält</span>
+            </a>
+            <nav class="nav-links" id="nav-links" aria-label="Main">
+                <a href="index.html">Home</a>
+                <a href="portfolio.html">Projects</a>
+                <a href="algorithms.html">Algorithms</a>
+                <a href="games.html" aria-current="page">Games</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle dark mode">
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                </button>
+                <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+                    <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                    <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
 
-    <div class="game-container">
-        <div id="sudoku-container"></div>
+    <main id="main">
+        <section class="page-hero">
+            <div class="container">
+                <span class="eyebrow">Games</span>
+                <h1>Sudoku</h1>
+                <p>Every puzzle is generated in your browser by a backtracking solver I wrote in plain JavaScript. Fill each row, column and 3×3 box with the digits 1–9.</p>
+            </div>
+        </section>
 
-        <script id="sudoku-scripts">
-            fetch('html/sudoku.html')
-                .then(response => response.text())
-                .then(data => {
-                    document.getElementById('sudoku-container').innerHTML = data;
-                    generateSudoku()
-                })
-                .catch(error => console.error('Error loading sudoku:', error)
-            );
-            
-            function generateSudoku() {
-                const container = document.getElementById('sudoku-table-container');
-                const table = document.createElement('table');
-                table.classList.add("sudoku-table")
-                for (let i = 0; i < 3; i++) {
-                    const row3x3 = document.createElement('tr');
-                    for (let j = 0; j < 3; j++) {
-                        const table3x3 = document.createElement('table');
-                        table3x3.classList.add('sudoku-table-3x3')
-                        for (let yy = 0; yy < 3; yy++) {
-                            const row = document.createElement('tr');
-                            for (let xx = 0; xx < 3; xx++) {
-                                const y = yy + 3 * i;
-                                const x = xx + 3 * j;
-                                const cell = document.createElement('td');
-                                cell.setAttribute('id', `${y},${x}`);
-                                cell.setAttribute('tabindex', '0');
-                                cell.setAttribute('data-wrong', '0');
-                                cell.textContent = `${y + 1}, ${x + 1}`;
+        <div class="container game-wrap">
+            <div class="sudoku-board" id="sudoku-board" role="group" aria-label="Sudoku board"></div>
 
-                                cell.addEventListener('click', () => {
-                                    cell.focus();
-                                    const pos = cell.id;
-                                    const selectedData = document.getElementById('sudoku-table-container');
-                                    selectedData.setAttribute('data-selected', pos);
-                                });
+            <aside class="game-panel" aria-label="Game controls">
+                <dl class="game-stats">
+                    <div><dt>Time</dt><dd id="sudoku-time">00:00</dd></div>
+                    <div><dt>Solved</dt><dd id="sudoku-solved">0</dd></div>
+                </dl>
 
-                                cell.addEventListener('keydown', (event) => {
-                                    const keyPressed = event.key; 
-                                    if (!isNaN(keyPressed) && keyPressed >= '0' && keyPressed <= '9') {
-                                        setNumber(keyPressed);
-                                    }
-                                });
+                <div class="panel">
+                    <p class="panel-title">Difficulty</p>
+                    <div class="segmented">
+                        <button type="button" data-difficulty="easy" aria-pressed="false">Easy</button>
+                        <button type="button" data-difficulty="medium" aria-pressed="true">Medium</button>
+                        <button type="button" data-difficulty="hard" aria-pressed="false">Hard</button>
+                    </div>
+                </div>
 
-                                row.appendChild(cell);
-                            }
-                            table3x3.appendChild(row);
-                        }
-                        const td3x3 = document.createElement('td');
-                        td3x3.appendChild(table3x3)
-                        row3x3.appendChild(td3x3);
-                    }
-                    table.appendChild(row3x3);
-                }
-                container.appendChild(table);
-                newSudoku()
-            }
-            
-            let sudokuSolved = false;
-            function setNumber(value) {
-                const sudokuTable = document.getElementById('sudoku-table-container');
-                const pos = sudokuTable.getAttribute('data-selected');
-                const selected = document.getElementById(pos);
-                if (selected.classList.contains("SudokuInitialNumber")) return;
-                const oldValue = selected.textContent;
-                if (oldValue == value) return;
-                selected.textContent = value;
-                const b = isSudokuCorrect(getSudoku());
-                if (b && !sudokuSolved) {
-                    console.log("Sudoku solved");
-                    updateScore();
-                    sudokuSolved = true;
-                }
-                const p = pos.split(",");
-                const row = p[0];
-                const col = p[1];
-                sudokuErrorMarking(value == ' ' ? 0 : parseInt(value, 10), row, col, oldValue == ' ' ? 0 : parseInt(oldValue, 10));
-            }
+                <div class="panel">
+                    <p class="panel-title">Enter a number</p>
+                    <div class="numpad" id="sudoku-numpad">
+                        <button type="button" data-value="1">1</button>
+                        <button type="button" data-value="2">2</button>
+                        <button type="button" data-value="3">3</button>
+                        <button type="button" data-value="4">4</button>
+                        <button type="button" data-value="5">5</button>
+                        <button type="button" data-value="6">6</button>
+                        <button type="button" data-value="7">7</button>
+                        <button type="button" data-value="8">8</button>
+                        <button type="button" data-value="9">9</button>
+                        <button type="button" data-value="0" class="erase" aria-label="Erase">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><path d="M18 9l-6 6M12 9l6 6"/></svg>
+                        </button>
+                    </div>
+                </div>
 
-            function newSudoku() {
-                const numberToAddAtStart = 20;
-                const numberEmpty = 30;
-                while(true) {
-                    let vec = Array(9).fill().map(() => Array(9).fill(0));
-                    var numbersLeft = numberToAddAtStart;
-                    while(numbersLeft > 0) {
-                        const row = Math.floor(Math.random() * 9);
-                        const col = Math.floor(Math.random() * 9);
-                        if (vec[row][col] != 0) continue;
-                        vec[row][col] = Math.floor(Math.random() * 9) + 1;
-                        if (illegalMove(vec, row, col)) vec[row][col] = 0;
-                        numbersLeft--;
-                    }
+                <div class="game-actions">
+                    <button class="btn btn-primary btn-sm" type="button" id="sudoku-new">New puzzle</button>
+                    <button class="btn btn-ghost btn-sm" type="button" id="sudoku-reset">Reset</button>
+                </div>
 
-                    console.log("Made random start")
-                    
-                    vec = getSolution(vec);
-                    if (vec.length == 0) continue;
+                <p class="game-message" id="sudoku-message" role="status" aria-live="polite"></p>
 
-                    console.log("Made solution", vec)
+                <p class="kbd-hint">
+                    Use <kbd>←</kbd> <kbd>↑</kbd> <kbd>→</kbd> <kbd>↓</kbd> to move, <kbd>1</kbd>–<kbd>9</kbd> to enter a number,
+                    and <kbd>Backspace</kbd> to clear a cell.
+                </p>
+            </aside>
+        </div>
+    </main>
 
-                    var numbersLeft = numberEmpty;
-                    while(numbersLeft > 0) {
-                        const row = Math.floor(Math.random() * 9);
-                        const col = Math.floor(Math.random() * 9);
-                        if (vec[row][col] == 0) continue;
-                        vec[row][col] = 0;
-                        numbersLeft--;
-                    }
-                    sudokuSolved = false;
-                    setSudoku(vec);
-                    return;
-                }
-            }
-            function getSolution(sudoku, row=0, startTime=new Date()) {
-                let y = row;
-                let x = 0;
-                outerLoop:
-                for (let i = row; i < 9; i++) {
-                    for (let j = 0; j < 9; j++) {
-                        if (sudoku[i][j] != 0) {
-                            if (i == 8 && j == 8) return sudoku;
-                            continue;
-                        }
-                        y = i;
-                        x = j;
-                        break outerLoop;
-                    }
-                }
-
-                for (let v = 1; v <= 9; v++) {
-                    sudoku[y][x] = v;
-                    if (illegalMove(sudoku, y, x)) continue;
-                    const s = getSolution(sudoku, y, startTime);
-                    if (s.length != 0) return s;
-                    if (new Date() - startTime > 300) return [];
-                }
-                sudoku[y][x] = 0
-                return [];
-            }
-            function isSudokuCorrect(sudoku) {
-                for (let y = 0; y < 9; y++) {
-                    for (let x = 0; x < 9; x++) {
-                        if (sudoku[y][x] < 1 || sudoku[y][x] > 9) return false;
-                        if (illegalMove(sudoku, y, x)) return false;
-                    }
-                }
-                return true;
-            }
-            function illegalMove(sudoku, row, col) {
-                const v = sudoku[row][col];
-                // row and col
-                for (let i = 0; i < 9; i++) {
-                    if (i != col && v == sudoku[row][i]) return true
-                    if (i != row && v == sudoku[i][col]) return true
-                }
-
-                // 3x3
-                const box_r = Math.floor(row/3);
-                const box_c = Math.floor(col/3);
-                for (let y = box_r*3; y < box_r*3+3; y++) {
-                    for (let x = box_c*3; x < box_c*3+3; x++) {
-                        if (x == col && y == row) continue;
-                        if (v == sudoku[y][x]) return true;
-                    }
-                }
-
-                return false;
-            }
-            function sudokuErrorMarking(value, row, col, oldValue) {
-                const sudoku = getSudoku();
-                let wrong = 0;
-                // row and col
-                for (let i = 0; i < 9; i++) {
-                    if (i != col && value == sudoku[row][i] && value != 0) {
-                        wrong++;
-                        editWrong(row, i, 1);
-                    }
-                    if (i != row && value == sudoku[i][col] && value != 0) {
-                        wrong++;
-                        editWrong(i, col, 1);
-                    }
-                    if (i != col && oldValue == sudoku[row][i] && oldValue != 0) {
-                        wrong--;
-                        editWrong(row, i, -1);
-                    }
-                    if (i != row && oldValue == sudoku[i][col] && oldValue != 0) {
-                        wrong--;
-                        editWrong(i, col, -1);
-                    }
-                }
-                // 3x3
-                const box_r = Math.floor(row/3);
-                const box_c = Math.floor(col/3);
-                for (let y = box_r*3; y < box_r*3+3; y++) {
-                    for (let x = box_c*3; x < box_c*3+3; x++) {
-                        if (x == col && y == row) continue;
-                        if (value == sudoku[y][x] && value != 0) {
-                            wrong++;
-                            editWrong(y, x, 1);
-                        }
-                        if (oldValue == sudoku[y][x] && oldValue != 0) {
-                            wrong--;
-                            editWrong(y, x, -1);
-                        }
-                    }
-                }
-                editWrong(row, col, wrong);
-            }
-            function editWrong(row, col, valueModifier) {
-                const selected = document.getElementById(`${row},${col}`);
-                let wrong = parseInt(selected.getAttribute('data-wrong'), 10) + valueModifier;
-                selected.setAttribute('data-wrong', wrong);
-                if (wrong == 0 && valueModifier != 0) {
-                    selected.classList.remove("sudokuIncorrectValue");
-                } else if (wrong != 0 && !selected.classList.contains("sudokuIncorrectValue")) {
-                    selected.classList.add("sudokuIncorrectValue");
-                }
-            }
-            let currentSudoku = []
-            function setSudoku(sudoku) {
-                console.log("setSudoku()", sudoku)
-                for (let y = 0; y < 9; y++) {
-                    for (let x = 0; x < 9; x++) {
-                        const pos = `${y},${x}`;
-                        const box = document.getElementById(pos);
-                        box.setAttribute('data-wrong', '0');
-                        if (box.classList.contains("sudokuIncorrectValue")) box.classList.remove("sudokuIncorrectValue");
-                        if (sudoku[y][x] != 0) {
-                            box.textContent = `${sudoku[y][x]}`;
-                            if (!box.classList.contains("SudokuInitialNumber")) box.classList.add("SudokuInitialNumber")
-                        } else {
-                            box.textContent = ' ';
-                            if (box.classList.contains("SudokuInitialNumber")) box.classList.remove("SudokuInitialNumber")
-                        }
-                    }
-                }
-                currentSudoku = sudoku;
-            }
-            function resetSudoku() {
-                setSudoku(currentSudoku);
-            }
-            function getSudoku() {
-                let sudoku = Array(9).fill().map(() => Array(9).fill(0));
-                for (let y = 0; y < 9; y++) {
-                    for (let x = 0; x < 9; x++) {
-                        const pos = `${y},${x}`;
-                        const box = document.getElementById(pos);
-                        const content = box.textContent
-                        sudoku[y][x] = content == ' ' ? 0 : parseInt(content, 10);
-                    }
-                }
-                return sudoku;
-            }
-
-            let score = 0;
-            function updateScore() {
-                const sudokuScore = document.getElementById("sudoku-score");
-                score++;
-                sudokuScore.textContent = `Score: ${score}`;
-            }
-            let sec = 0;
-            function updateTime() {
-                sec++;
-                const timer = document.getElementById("sudoku-time");
-                timer.textContent = `Time: ${sec}s`;
-            }
-            setInterval(updateTime, 1000);
-
-        </script>
-    </div>
-
-
-
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>© <span data-year>2026</span> Simon Hallefält</p>
+            <div class="footer-links">
+                <a href="https://github.com/SimonHallefelt" target="_blank" rel="noopener" aria-label="GitHub">
+                    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+                </a>
+                <a href="https://www.linkedin.com/in/simon-hallef%C3%A4lt-60925a206/" target="_blank" rel="noopener" aria-label="LinkedIn">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+                </a>
+            </div>
+        </div>
+    </footer>
 </body>
+
+</html>
